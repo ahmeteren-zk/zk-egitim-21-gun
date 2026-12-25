@@ -4586,6 +4586,12 @@ video.video-bekliyor { outline: 4px solid var(--z-isaret); outline-offset: -4px;
     'perde-sag': perdeGirH('translateX(101%)'), 'perde-sol': perdeGirH('translateX(-101%)'),
     'perde-ust': perdeGirH('translateY(-101%)'), 'perde-alt': perdeGirH('translateY(101%)')
   };
+  function sadeGrup(el, s, a) {
+    var g = el;
+    while (!g.classList.contains('cz') && g.parentElement && g.parentElement.ownerSVGElement && girisAdimi(g.parentElement, s) === a) g = g.parentElement;
+    return g;
+  }
+  function sadeMi(el) { return /^(ciz|dol|uzuv)$/.test(el.getAttribute('data-acilis') || '') && !el.hasAttribute('data-efekt') && !!el.ownerSVGElement && !metinTasir(el); }
   function acilisOyna(el, t, kip) {
     var ad = el.getAttribute('data-acilis');
     if (el._uc) { ucOyna(el._uc, t); return; }
@@ -4820,7 +4826,13 @@ video.video-bekliyor { outline: 4px solid var(--z-isaret); outline-offset: -4px;
       if (surekliAtla && el.closest('[data-surekli], [data-tasi]')) return false;
       return !el.closest('.not') && girisAdimi(el, s) === a && !cikmis(el, s, a);
     });
+    var sade = [], sadeKip = CIZIM_KIPI === 'sade' && !acikMi(s, 'h', a) && !acikMi(s, 'e', a);
     ogeler.forEach(function (el) {
+      if (sadeKip && sadeMi(el)) {
+        var sg = sadeGrup(el, s, a);
+        if (sade.indexOf(sg) < 0) { sade.push(sg); oyna(sg, [{ opacity: 0, offset: 0 }], { duration: HIZ.sure, delay: Math.min(t || 0, HIZ.taban), easing: 'ease-out' }); }
+        return;
+      }
       var taban = t;
       for (var ata = el.parentElement; ata && ata !== s.el; ata = ata.parentElement) if (ata._zkAcilma != null) { taban = ata._zkAcilma; break; }
       var kip = cizSekil(el) ? 'kelime' : metinKip(el), g = kip === 'kelime' ? taban + gecikmeOku(el) : hizliBas(taban, el), ac = null;
@@ -4859,6 +4871,13 @@ video.video-bekliyor { outline: 4px solid var(--z-isaret); outline-offset: -4px;
     if (no == null || !tanim || typeof tanim !== 'object') { (window.__zkHatalar || []).push('hareketKaydet: slayt ya da tanım eksik'); return; }
     HAREKET_TANIM[String(no)] = tanim;
   }
+  var HAREKET_ACIK = {}, CIZIM_KIPI = 'tam';
+  function cizimKipi(ad) { CIZIM_KIPI = ad === 'sade' ? 'sade' : 'tam'; }
+  function hareketAcik(liste) { Object.keys(liste || {}).forEach(function (kod) { HAREKET_ACIK[kod] = liste[kod]; }); }
+  function acikMi(s, tur, a) {
+    var k = HAREKET_ACIK[s.el.getAttribute('data-plan')];
+    return !!(k && k[tur] && k[tur].indexOf(a) >= 0);
+  }
   function hareketHata(s, yer, e) { (window.__zkHatalar || []).push('hareket ' + s.no + ' ' + yer + ': ' + (e && e.message)); }
   function hareketBagla() {
     Object.keys(HAREKET_TANIM).forEach(function (no) {
@@ -4874,7 +4893,7 @@ video.video-bekliyor { outline: 4px solid var(--z-isaret); outline-offset: -4px;
   }
   function eylemKaydet(ad, tanim) { EYLEM_TANIM[ad] = tanim; }
   function eylemEsitle(s, a) {
-    if (!HAREKET || hizliBasis || !s) return;
+    if (!HAREKET || hizliBasis || !s || !acikMi(s, 'e', a)) return;
     $$('[data-eylem]', s.el).forEach(function (el) {
       var ad = el.getAttribute('data-eylem'), T = EYLEM_TANIM[ad], k = sayi(el.getAttribute('data-eylem-adim'));
       if ((k != null ? k : girisAdimi(el, s)) !== a) return;
@@ -4892,13 +4911,44 @@ video.video-bekliyor { outline: 4px solid var(--z-isaret); outline-offset: -4px;
     var T = h.tanim;
     if (!h.kuruldu) { h.kuruldu = true; try { if (T.kur) T.kur(s.el, H); } catch (e) { hareketHata(s, 'kur', e); } }
     try { if (T.son) T.son(s.el, a, H); } catch (e) { hareketHata(s, 'son', e); }
-    if (HAREKET && T.adim && (ileri || ileriGiris)) {
+    if (HAREKET && T.yazi && (ileri || ileriGiris)) {
+      try { T.yazi(s.el, a, hareketTaban, hizliBasis, H); } catch (e) { hareketHata(s, 'yazi', e); }
+    }
+    if (HAREKET && T.adim && (ileri || ileriGiris) && acikMi(s, 'h', a)) {
       hareketCizim = !!T.cizim;
       try { T.adim(s.el, a, hareketTaban, hizliBasis, H); } catch (e) { hareketHata(s, 'adim', e); }
       hareketCizim = false;
     }
   }
     (function () {
+cizimKipi('sade');
+hareketAcik({
+  '00-01': { h: [0] },
+  '01-04': { h: [1] },
+  '01-07': { h: [1] },
+  '05-02': { e: [1] },
+  '05-06': { h: [1] },
+  '05-09': { h: [1] },
+  '07-02': { h: [1] },
+  '08-02': { h: [1] },
+  '08-05': { h: [1] },
+  '12-14': { h: [1] },
+  '12-19': { h: [1] },
+  '13-04': { h: [2] },
+  '14-06': { h: [2] },
+  '14-09': { h: [2] },
+  '15-15': { h: [1] },
+  '15-18': { h: [1] },
+  '16-02': { h: [1] },
+  '16-16': { h: [1] },
+  '16-20': { h: [1] },
+  '16-26': { h: [1] },
+  '17-02': { h: [0, 1] },
+  '17-04': { h: [1] },
+  '17-06': { h: [1] }
+});
+  })();
+  (function () {
 function eylemOyna(H, el, kare, sure, t, egri) { if (el) H.oyna(el, kare, { duration: sure, delay: t, easing: egri || H.E.SINEMA }); }
 function eylemDon(H, el, bas, sure, t, egri) { eylemOyna(H, el, [{ transform: bas }, { transform: 'none' }], sure, t, egri); }
 function eylemCiz(H, el, sure, t) { eylemOyna(H, el, [{ strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDasharray: '1 1', strokeDashoffset: 0 }], sure, t, H.E.KALEM); }
@@ -5518,9 +5568,11 @@ hareketKaydet('ana-neden', {
   cizim: true,
   kur: kur06,
   son: function (s, a, H) { s.setAttribute('data-hal', a); H.sec('.k-harita', s).style.transform = a < 2 ? '' : SOLA06; },
+  yazi: function (s, a, t, hizli, H) {
+    if (a === 0 && !hizli) H.hepsi('.k-bas, .k-ad', s).forEach(function (el) { H.oyna(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 70, delay: 150 }); });
+  },
   adim: function (s, a, t, hizli, H) {
     if (hizli) return;
-    if (a === 0) H.hepsi('.k-bas, .k-ad', s).forEach(function (el) { H.oyna(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 70, delay: 150 }); });
     if (a === 1) {
       for (var i = 1; i <= 6; i++) { ciz06(H, H.sec('.vr-k' + i, s), 240, i * 30); dol06(H, H.sec('.vr-k' + i, s), i * 30 + 130); }
       ciz06(H, H.sec('.vr-cekirdek', s), 400, 280);
@@ -6221,12 +6273,15 @@ hareketKaydet('12a-yer', {
     ekle12a(H, g, 'cz-c i5-inen', 'M342 452V647');
   },
   son: function (s, a) { s.setAttribute('data-hal', a); },
+  yazi: function (s, a, t, hizli, H) {
+    if (a !== 0 || hizli) return;
+    yazi12a(H, s);
+    var once = s.previousElementSibling;
+    if (once && once.classList.contains('tasi-cikis')) H.hepsi('.i-blok', once).forEach(function (el) { H.oyna(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 50, easing: 'linear', fill: 'forwards' }); });
+  },
   adim: function (s, a, t, hizli, H) {
     if (hizli) return; t = Math.min(t, 150);
-    if (a === 0) yazi12a(H, s);
     if (a === 0) {
-      var once = s.previousElementSibling;
-      if (once && once.classList.contains('tasi-cikis')) H.hepsi('.i-blok', once).forEach(function (el) { H.oyna(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 50, easing: 'linear', fill: 'forwards' }); });
       H.oyna(H.sec('.i5-destek', s), [{ opacity: 0, transform: 'translateX(-190px)' }, { opacity: 1, offset: .35 }, { opacity: 1, transform: 'none' }], { duration: 400, delay: t + 40, easing: H.E.SINEMA });
       beli12a(H, H.sec('.i5-yan', s), 200, t + 420);
     }
@@ -6309,9 +6364,9 @@ hareketKaydet('12a-gidis', {
     ekle12a(H, H.sec('.i8-ozgur', s), 'cz-c i8-donus', 'M1212 900C1000 976 740 976 474 922');
   },
   son: function (s, a) { s.setAttribute('data-hal', a); },
+  yazi: function (s, a, t, hizli, H) { if (a === 0 && !hizli) yazi12a(H, s); },
   adim: function (s, a, t, hizli, H) {
     if (hizli) return; t = Math.min(t, 150);
-    if (a === 0) yazi12a(H, s);
     if (a === 0) {
       ciz12a(H, H.sec('.i8-git', s), 460, t + 160);
       H.oyna(H.sec('.i8-kopya', s), [{ transform: 'translate(-1274px,-20px)' }, { transform: 'translate(-900px,-190px)', offset: .3 }, { transform: 'translate(-420px,-200px)', offset: .62 }, { transform: 'none' }], { duration: 520, delay: t + 140, easing: H.E.SINEMA });
@@ -6332,9 +6387,9 @@ hareketKaydet('12a-dort', {
     }
   },
   son: function (s, a) { s.setAttribute('data-hal', a); },
+  yazi: function (s, a, t, hizli, H) { if (a === 0 && !hizli) yazi12a(H, s); },
   adim: function (s, a, t, hizli, H) {
     if (hizli) return; t = Math.min(t, 150);
-    if (a === 0) yazi12a(H, s);
     if (a === 0) { kart12a(H, s, 0, t + 60); [1, 2, 3].forEach(function (i) { H.oyna(H.sec('.i9-b' + i, s), [{ opacity: 0, transform: 'translateX(-452px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: t + i * 100, easing: H.E.SINEMA }); }); }
     if (a === 1) [1, 2].forEach(function (i) { kart12a(H, s, i, (i - 1) * 220); });
     if (a === 2) kart12a(H, s, 3, 0);
@@ -6345,9 +6400,9 @@ hareketKaydet('12a-okuma', {
   cizim: true,
   kur: function (s, H) { [-1, 0, 1].forEach(function (i) { ekle12a(H, H.sec('.i10-iz', s), 'cz-c cz-v', 'M' + (330 + i * 40) + ' 366C' + (330 + i * 40) + ' 450 ' + (262 + i * 70) + ' 460 ' + (262 + i * 70) + ' ' + (590 - i * 4)); }); },
   son: function (s, a, H) { s.setAttribute('data-hal', a); H.sec('.i10-kitap .ic', s).style.transform = a < 1 ? '' : KITAP12A; H.hepsi('.i10-kitap .cz-c', s).forEach(function (el) { el.style.strokeWidth = a < 1 ? '' : '3.2px'; }); },
+  yazi: function (s, a, t, hizli, H) { if (a === 0 && !hizli) yazi12a(H, s); },
   adim: function (s, a, t, hizli, H) {
     if (hizli) return; t = Math.min(t, 150);
-    if (a === 0) yazi12a(H, s);
     if (a === 1) {
       don12a(H, H.sec('.i10-kitap .ic', s), 'none', KITAP12A, 360, 0, H.E.GUCLU);
       H.hepsi('.i10-kitap .cz-c', s).forEach(function (el) { H.oyna(el, [{ strokeWidth: '2px' }, { strokeWidth: '3.2px' }], { duration: 360, easing: H.E.GUCLU }); });
@@ -6663,12 +6718,12 @@ hareketKaydet('gun-halkasi', {
   kur: function (s, H) { for (var i = 10; i <= 17; i++) H.sec('.c28-d' + i, s).classList.add('q5-mesai'); },
   son: function (s, a, H) { s.setAttribute('data-hal', a); H.sec('.p-kutu', s).style.transform = a < 1 ? ORTA13 : '';
     H.hepsi('.c28-d23, .c28-d24', s).forEach(function (el) { el.style.transform = a < 2 ? '' : 'translate(-530px,485px)'; }); },
+  yazi: function (s, a, t, hizli, H) {
+    if (a === 0 && !hizli) H.oyna(H.sec('h2', s), [{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1 }], { duration: 220, easing: 'linear' });
+  },
   adim: function (s, a, t, hizli, H) {
     if (hizli) return;
-    if (a === 0) {
-      H.oyna(H.sec('.p-kutu', s), [{ transform: YOLDA13 }, { transform: ORTA13 }], GEZI13);
-      H.oyna(H.sec('h2', s), [{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1 }], { duration: 220, easing: 'linear' });
-    }
+    if (a === 0) H.oyna(H.sec('.p-kutu', s), [{ transform: YOLDA13 }, { transform: ORTA13 }], GEZI13);
     if (a === 1) {
       H.oyna(H.sec('.p-kutu', s), [{ transform: ORTA13 }, { transform: 'none' }], GEZI13);
       H.hepsi('.q5-mesai', s).forEach(function (d, i) { H.hepsi('path', d).forEach(function (el) { H.oyna(el, [{ fill: 'var(--z-yuzey)' }, { fill: 'var(--ag-mavi)' }], { duration: 180, delay: 40 + i * 55 }); }); });
