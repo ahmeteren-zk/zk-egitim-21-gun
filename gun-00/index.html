@@ -300,6 +300,9 @@ body.yukleniyor #slaytlar { visibility: hidden; }
 .slayt.etkin { visibility: visible; opacity: 1; z-index: 2; }
 .slayt.cikan { visibility: visible; opacity: 1; z-index: 1; }
 .slayt[data-zemin] { background-color: transparent; }
+@supports (content-visibility: hidden) {
+  html:not(.yakala) #slaytlar > .slayt:not(.etkin):not(.cikan):not(.giren):not(.kur) { content-visibility: hidden; }
+}
 aside.not { display: none !important; }
 .kur, .kur *, .kur *::before, .kur *::after { transition: none !important; }
 #sahne.anlik *, #sahne.anlik *::before, #sahne.anlik *::after { transition: none !important; animation: none !important; }
@@ -964,6 +967,7 @@ video.video-bekliyor { outline: 4px solid var(--z-isaret); outline-offset: -4px;
 #sahne[data-ag-mod="anlatici"] .p-cizim .cz-c.cz-v { stroke: var(--ag-mavi); }
 #sahne[data-ag-mod="anlatici"] .p-cizim .cz-nokta { fill: var(--ag-mavi); }
 #sahne[data-ag-mod="anlatici"] .p-cizim .sen .kf-c.kf-kafa { fill: var(--ag-mavi); }
+:where(#sahne[data-ag-mod="anlatici"] .slayt:not([data-zemin="turuncu"]) .p-cizim) .cz-vd.cz-vd.cz-vd { fill: var(--ag-mavi); }
 #sahne[data-ag-mod="anlatici"] .p-cizim .ag-bas .kf-c.kf-kafa { fill: color-mix(in srgb, var(--z-ten) var(--ag-yuz, 0%), transparent); }
 .ag-kivilcim { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; overflow: visible; pointer-events: none; z-index: 41; fill: #e99630; }
 .ag-kivilcim circle + circle { fill: none; stroke: #e99630; stroke-width: 2.4; }
@@ -1060,6 +1064,7 @@ video.video-bekliyor { outline: 4px solid var(--z-isaret); outline-offset: -4px;
 [data-bolum="ben-kimim"].cikan .s2-durak > * { opacity: 0; animation: zk-belir 80ms linear reverse; }
 [data-bolum="ben-kimim"].cikan :is(.fo, .s4-ad, .s4-iki, .s4-yap, .s5-ad, .s5-son, .s7-so, .s7-ce) { opacity: 0 !important; transition: opacity 60ms linear; }
 [data-hareket="kabuk"] .p-cizim .cene-toka .cz-vd { fill: var(--z-mavi); }
+[data-hareket="iki-dakika"] .p-cizim .c02-sure .cz-vd { fill: var(--z-isaret); }
 [data-hareket="basamaklar"]:not([data-hal="1"]) .cz-basamak g:is(.bs-a2, .bs-a3, .bs-a4, .bs-a5, .bs-a6, .bs-a7) { opacity: 0; }
 [data-hareket="basamaklar"] [class^="bs-a"] { transform-origin: 0 189px; }
 [data-bolum="zk-sistemi"] .z-bas :is(.pf-ic-dugum, .pf-ic-halka, .pf-nokta) { display: none; }
@@ -1875,7 +1880,7 @@ video.video-bekliyor { outline: 4px solid var(--z-isaret); outline-offset: -4px;
 [data-bolum="sorgulama-3"] .s5-asla { top: 872px; white-space: nowrap; }
 [data-bolum="sorgulama-3"] .s6-liste { margin-top: 44px; gap: 22px; }
 [data-bolum="sorgulama-3"] .s6-vurus { top: 716px; }
-[data-bolum="sorgulama-3"] .s7-liste { left: 146px; top: 244px; gap: 8px; }
+[data-bolum="sorgulama-3"] .s7-liste { left: 146px; top: 258px; gap: 4px; }
 [data-bolum="sorgulama-3"] .s7-vurus { position: absolute; left: 968px; top: 384px; z-index: 1; }
 [data-bolum="sorgulama-3"] .s8-vurus { top: 192px; line-height: 1.06; }
 [data-bolum="sorgulama-3"] .s9-iki { position: absolute; left: 1000px; top: 106px; width: 824px; z-index: 1; }
@@ -1932,7 +1937,7 @@ video.video-bekliyor { outline: 4px solid var(--z-isaret); outline-offset: -4px;
   <svg class="p-cizim" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false"><g class="s4-dis"></g><g class="s4-ic"></g><g class="cz cz-goz-acik-uyku" data-eylem="kapak-iner" data-eylem-bas="160" data-eylem-adim="1" style="--k:0.870" transform="translate(1384 548) scale(1.15)"><g class="ic"><g class="goz-bebek"><path data-acilis="dol" style="--gecikme:240ms" class="cz-y2" d="M0 -92a88 88 0 1 1 0 176a88 88 0 1 1 0 -176"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="240" style="--gecikme:216ms" class="cz-i" d="M0-86V-68M58-62L45-49M82-4H64M58 54L45 41M0 78V60M-58 54L-45 41M-82-4H-64M-58-62L-45-49"/><circle data-acilis="dol" style="--gecikme:240ms" class="cz-ko cz-mk" cx="0" cy="-4" r="38"/><circle data-acilis="dol" style="--gecikme:240ms" class="cz-vd" cx="0" cy="-4" r="15"/></g><g class="goz-uyku"><path data-acilis="dol" style="--gecikme:240ms" class="cz-y" d="M-86-22A88 88 0 0 1 86-22Q0 56-86-22Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="480" style="--gecikme:0ms" class="cz-c cz-v" d="M-88-22Q0 56 88-22"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="480" style="--gecikme:33ms" class="cz-c cz-v" d="M-43 7L-54 31"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="480" style="--gecikme:67ms" class="cz-c cz-v" d="M0 17V44"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="480" style="--gecikme:100ms" class="cz-c cz-v" d="M43 7L54 31"/></g><g class="goz-ak"><path data-acilis="dol" style="--gecikme:373ms" class="cz-ak" d="M-230 0C-130 -138 130 -138 230 0C130 128 -130 128 -230 0ZM0-92a88 88 0 1 0 0 176a88 88 0 1 0 0-176Z"/></g><path pathLength="1" data-acilis="ciz" data-ciz-sure="480" style="--gecikme:133ms" class="cz-c" d="M-230 0C-130 -138 130 -138 230 0"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="480" style="--gecikme:167ms" class="cz-c" d="M-230 0C-130 128 130 128 230 0"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="480" style="--gecikme:200ms" class="cz-c" d="M0 -92a88 88 0 1 1 0 176a88 88 0 1 1 0 -176"/></g></g></svg>
 </section>
 
-<section data-no="24" class="slayt d-sema" data-bolum="sorgulama-3" data-plan="05-05" data-zemin="kagit" data-hareket="temas-yok" data-ag-liste=".s5-kavram li" data-ag-adim='{"0":"sakin","1":"tasi","2":"nokta@1200,790,15","3":"cozul nokta@1690,928,15"}'>
+<section data-no="24" class="slayt d-sema" data-bolum="sorgulama-3" data-plan="05-05" data-zemin="kagit" data-hareket="temas-yok" data-ag-liste=".s5-kavram li" data-ag-adim='{"0":"yanina","1":"tasi","2":"nokta@1200,790,15","3":"cozul nokta@1690,928,15"}'>
   <h2 class="t-alt p-cevap s-sol" style="top:106px"><span data-p="098" data-wk="yok" data-we="tam"><i class="we"><u class="wa">Modern Olarak Adlandırdığımız Çağda İnsan;</u></i></span></h2>
   <ul class="liste p-liste s5-liste">
     <li class="t-okuma im-olumsuz" data-acilis="sol" style="top:254px;--gecikme:0ms"><span data-p="099" data-wk="yok" data-we="yok">Ne doğduğu ailede</span></li>
@@ -3325,7 +3330,7 @@ video.video-bekliyor { outline: 4px solid var(--z-isaret); outline-offset: -4px;
   <svg class="p-cizim" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false"><g class="s2-uc"><g class="cz cz-uc-madde" style="--k:1.250" transform="translate(1528 330) scale(0.8)"><g class="ic"><g class="um-1"><path data-acilis="dol" style="--gecikme:-310ms" class="cz-y" d="M-349-129h224v126h-224Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="260" style="--gecikme:-440ms" class="cz-c" d="M-349-129h224v126h-224Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-307ms" class="cz-i" d="M-335-101V-115H-317M-139-101V-115H-157M-335-31V-17H-317M-139-31V-17H-157"/><circle data-acilis="dol" style="--gecikme:-294ms" class="cz-y2" cx="-236" cy="-66" r="43"/><circle pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-307ms" class="cz-i" cx="-236" cy="-66" r="43"/><path data-acilis="dol" style="--gecikme:-294ms" class="cz-md" d="M-251-91L-209-66L-251-41Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="260" style="--gecikme:-424ms" class="cz-c" d="M-251-91L-209-66L-251-41Z"/></g><g class="um-2"><path data-acilis="dol" style="--gecikme:-278ms" class="cz-ak" d="M-85-170H19L59-130V38H-85Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="260" style="--gecikme:-408ms" class="cz-c" d="M-85-170H19L59-130V38H-85Z"/><path data-acilis="dol" style="--gecikme:-262ms" class="cz-y2" d="M19-170V-130H59Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="260" style="--gecikme:-392ms" class="cz-c cz-mk" d="M19-170V-130H59"/><path data-acilis="dol" style="--gecikme:-246ms" class="cz-ko cz-mk" d="M-65-146H-7V-139H-65Z"/><path data-acilis="dol" style="--gecikme:-246ms" class="cz-y2" d="M-66 -115h14v14h-14Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-259ms" class="cz-i cz-mk" d="M-66 -115h14v14h-14ZM-42 -108H38"/><path data-acilis="dol" style="--gecikme:-246ms" class="cz-y2" d="M-66 -88h14v14h-14Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-259ms" class="cz-i cz-mk" d="M-66 -88h14v14h-14ZM-42 -81H38"/><path data-acilis="dol" style="--gecikme:-246ms" class="cz-y2" d="M-66 -61h14v14h-14Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-259ms" class="cz-i cz-mk" d="M-66 -61h14v14h-14ZM-42 -54H38"/><path data-acilis="dol" style="--gecikme:-246ms" class="cz-y2" d="M-66 -34h14v14h-14Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-259ms" class="cz-i cz-mk" d="M-66 -34h14v14h-14ZM-42 -27H20"/><path data-acilis="dol" style="--gecikme:-246ms" class="cz-y2" d="M-66 -7h14v14h-14Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-259ms" class="cz-i cz-mk" d="M-66 -7h14v14h-14ZM-42 0H-8"/></g><g class="um-3"><path data-acilis="dol" style="--gecikme:-246ms" class="cz-y" d="M99-146h250v160h-250Z"/><path data-acilis="dol" style="--gecikme:-246ms" class="cz-y2" d="M99-146h250v30h-250Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="260" style="--gecikme:-376ms" class="cz-c" d="M99-146h250v160h-250Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-243ms" class="cz-i" d="M99-116H349"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-243ms" class="cz-i" d="M307-137h16v12h-16Z"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-ko" d="M323-133L334-138V-124L323-129Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-243ms" class="cz-i" d="M116-137Q108-131 116-125M126-137Q134-131 126-125"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-ak" d="M112 -107h108v52h-108Z"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-y2" d="M139 -55Q140 -70 157 -72H175Q192 -70 193 -55Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-243ms" class="cz-i cz-mk" d="M139 -55Q140 -70 157 -72H175Q192 -70 193 -55Z"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-ak" d="M156 -90H176Q175 -79 171 -77V-70L166 -64L161 -70V-77Q157 -79 156 -90Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-243ms" class="cz-i cz-mk" d="M156 -90Q157 -79 161 -77V-70L166 -64L171 -70V-77Q175 -79 176 -90"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-ko cz-mk" d="M154 -84Q152 -102 166 -102Q180 -102 178 -84Q174 -92 165 -93Q157 -92 154 -84Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-243ms" class="cz-i" d="M112 -107h108v52h-108Z"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-ak" d="M228 -107h108v52h-108Z"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-y" d="M255 -55Q256 -70 273 -72H291Q308 -70 309 -55Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-243ms" class="cz-i cz-mk" d="M255 -55Q256 -70 273 -72H291Q308 -70 309 -55Z"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-ko cz-mk" d="M268 -66Q265 -103 282 -103Q299 -103 296 -66Z"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-ak" d="M272 -90H292Q291 -79 287 -77V-70L282 -64L277 -70V-77Q273 -79 272 -90Z"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-ko cz-mk" d="M270 -84Q268 -102 282 -102Q296 -102 294 -84Q290 -92 281 -93Q273 -92 270 -84Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-243ms" class="cz-i" d="M228 -107h108v52h-108Z"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-ak" d="M112 -48h108v52h-108Z"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-y" d="M139 4Q140 -11 157 -13H175Q192 -11 193 4Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-243ms" class="cz-i cz-mk" d="M139 4Q140 -11 157 -13H175Q192 -11 193 4Z"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-ko cz-mk" d="M152 -7Q149 -44 166 -44Q183 -44 180 -7Z"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-ak" d="M156 -31H176Q175 -20 171 -18V-11L166 -5L161 -11V-18Q157 -20 156 -31Z"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-ko cz-mk" d="M154 -25Q152 -43 166 -43Q180 -43 178 -25Q174 -33 165 -34Q157 -33 154 -25Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-243ms" class="cz-i" d="M112 -48h108v52h-108Z"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-ak" d="M228 -48h108v52h-108Z"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-y2" d="M255 4Q256 -11 273 -13H291Q308 -11 309 4Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-243ms" class="cz-i cz-mk" d="M255 4Q256 -11 273 -13H291Q308 -11 309 4Z"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-ak" d="M272 -31H292Q291 -20 287 -18V-11L282 -5L277 -11V-18Q273 -20 272 -31Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-243ms" class="cz-i cz-mk" d="M272 -31Q273 -20 277 -18V-11L282 -5L287 -11V-18Q291 -20 292 -31"/><path data-acilis="dol" style="--gecikme:-230ms" class="cz-ko cz-mk" d="M270 -25Q268 -43 282 -43Q296 -43 294 -25Q290 -33 281 -34Q273 -33 270 -25Z"/><path pathLength="1" data-acilis="ciz" data-ciz-sure="130" style="--gecikme:-243ms" class="cz-i" d="M228 -48h108v52h-108Z"/></g><g class="um-c1"><path pathLength="1" data-acilis="ciz" data-ciz-sure="260" style="--gecikme:-360ms" class="cz-c" d="M-237-3C-237 108-98 76 0 156"/></g><g class="um-c2"><path pathLength="1" data-acilis="ciz" data-ciz-sure="260" style="--gecikme:-344ms" class="cz-c" d="M-13 38C-13 85 0 102 0 156"/></g><g class="um-c3"><path pathLength="1" data-acilis="ciz" data-ciz-sure="260" style="--gecikme:-328ms" class="cz-c" d="M224 14C224 108 98 76 0 156"/></g><g class="um-nokta"><circle data-acilis="dol" style="--gecikme:-198ms" class="cz-nokta" cx="0" cy="156" r="12"/></g></g></g></g><g class="s2-etiket"><g transform="translate(1528 690) rotate(90)"><g class="cz cz-fiyat-etiketi" style="--k:0.333" transform="translate(0 0) scale(3)"><g class="ic"><g class="fe-etiket"><g class="fe-kagit"><path class="cz-y" d="M-52-4L-24-32Q-21-36-15-36H61Q68-36 68-29V29Q68 36 61 36H-15Q-21 36-24 32L-52 4Q-56 0-52-4Z"/><path class="cz-y2" d="M-51-3L-23-31Q-20-34-15-34H-3V34H-15Q-20 34-23 31L-51 3Q-54 0-51-3Z"/><path class="cz-c" d="M-52-4L-24-32Q-21-36-15-36H61Q68-36 68-29V29Q68 36 61 36H-15Q-21 36-24 32L-52 4Q-56 0-52-4Z"/><path class="cz-i" d="M-3-35V35"/><circle class="cz-vd" cx="-26" cy="0" r="13"/><circle class="cz-i" cx="-26" cy="0" r="13"/><circle class="cz-c cz-d" cx="-26" cy="0" r="6"/></g><g class="fe-fiyat"><path class="cz-c" d="M12-8H53M12 8H40"/></g><g class="fe-ip"><path class="cz-c" d="M-27 0C-42 0-75-6-75-25C-75-42-54-40-45-29L-37-19"/></g></g></g></g></g><path class="cz-c" d="M1528 470V612M1478 752H1578M1498 800H1558"/></g></svg>
 </section>
 
-<section data-no="99" class="slayt d-tam" data-bolum="sorgulama-6" data-plan="14-03" data-zemin="gece" data-hareket="on-binler" data-ag-perde data-ag-adim='{"1":"sakin","2":"nokta@1778,871,14"}'>
+<section data-no="99" class="slayt d-tam" data-bolum="sorgulama-6" data-plan="14-03" data-zemin="gece" data-hareket="on-binler" data-ag-perde data-ag-adim='{"1":"yanina","2":"nokta@1778,871,14"}'>
   <p class="t-taban p-etiket s-sol" style="top:98px"><span data-p="456" data-wk="tam" data-we="yok"><b class="wk">Durumsal Örnekler:</b></span></p>
   <h2 class="t-alt p-cevap s-sol p-tek" style="top:160px"><span data-p="457" data-wk="yok" data-we="tam"><i class="we"><u class="wa">Zihin Kodlama Sisteminden;</u></i></span></h2>
   <ul class="liste p-liste s-sol s3-bir" style="top:266px" data-adim="1">
@@ -3376,7 +3381,7 @@ video.video-bekliyor { outline: 4px solid var(--z-isaret); outline-offset: -4px;
   <svg class="p-cizim" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false"><g class="s6-dir"><g class="cz cz-b14-direksiyon ag-acik" style="--k:2.381" transform="translate(944 448) scale(0.42)"><g class="ic"><g class="c29-direksiyon"><g class="c29-cember"><path class="cz-y2" d="M0-232A232 232 0 1 1 0 232A232 232 0 1 1 0-232ZM0-194A194 194 0 1 0 0 194A194 194 0 1 0 0-194Z"/><path class="cz-c" d="M0-232A232 232 0 1 1 0 232A232 232 0 1 1 0-232ZM0-194A194 194 0 1 0 0 194A194 194 0 1 0 0-194Z"/><path class="cz-y" d="M-214.3-88.8A232 232 0 0 0-214.3 88.8L-179.2 74.2Q-191 41-181 16V-16Q-191-41-179.2-74.2Z"/><path class="cz-c" d="M-214.3-88.8A232 232 0 0 0-214.3 88.8L-179.2 74.2Q-191 41-181 16V-16Q-191-41-179.2-74.2Z"/><path class="cz-y" d="M214.3-88.8A232 232 0 0 1 214.3 88.8L179.2 74.2Q191 41 181 16V-16Q191-41 179.2-74.2Z"/><path class="cz-c" d="M214.3-88.8A232 232 0 0 1 214.3 88.8L179.2 74.2Q191 41 181 16V-16Q191-41 179.2-74.2Z"/><path class="cz-i" d="M-214-60Q-231 0-214 60M214-60Q231 0 214 60"/><g class="yon-isareti"><path class="cz-vd" d="M-13-231.6A232 232 0 0 1 13-231.6L11-193.7A194 194 0 0 0-11-193.7Z"/><path class="cz-i" d="M-13-231.6A232 232 0 0 1 13-231.6L11-193.7A194 194 0 0 0-11-193.7Z"/></g></g><g class="c29-kollar"><path class="cz-y2" d="M-45 53Q-23 85-33 195H33Q23 85 45 53Z"/><path class="cz-c" d="M-45 53Q-23 85-33 195H33Q23 85 45 53Z"/><path class="cz-y" d="M-15 89H15L11 174Q0 181-11 174Z"/><path class="cz-i" d="M-15 89H15L11 174Q0 181-11 174Z"/><path class="cz-y2" d="M-191-28Q-107-34-57-27V52Q-93 22-191 28ZM191-28Q107-34 57-27V52Q93 22 191 28Z"/><path class="cz-c" d="M-191-28Q-107-34-57-27V52Q-93 22-191 28ZM191-28Q107-34 57-27V52Q93 22 191 28Z"/><path class="cz-y" d="M-156-15H-104Q-95-15-95-6V14L-143 9Q-156 8-156-3ZM156-15H104Q95-15 95-6V14L143 9Q156 8 156-3Z"/><path class="cz-i" d="M-156-15H-104Q-95-15-95-6V14L-143 9Q-156 8-156-3ZM156-15H104Q95-15 95-6V14L143 9Q156 8 156-3Z"/><path class="cz-i" d="M-126-15V10M126-15V10"/></g><g class="c29-gobek"><circle class="cz-y" cx="0" cy="0" r="76"/><circle class="cz-c" cx="0" cy="0" r="76"/><circle class="cz-y2" cx="0" cy="0" r="57"/><circle class="cz-i" cx="0" cy="0" r="57"/></g></g></g></g></g><g class="s6-ok"><g class="cz cz-b14-dikkat-oklari" style="--k:1.000" transform="translate(944 448) scale(1)"><g class="ic"><g class="c30-ok1"><path class="cz-y2" d="M-89.3 -74.6L-190.9 -146.8L-181.1 -160.7L-232 -165L-211.2 -118.3L-201.4 -132.2L-99.7 -59.9Z"/><path class="cz-ko" d="M-181.1 -160.7L-232 -165L-211.2 -118.3Z"/><path class="cz-c" d="M-89.3 -74.6L-190.9 -146.8L-181.1 -160.7L-232 -165L-211.2 -118.3L-201.4 -132.2L-99.7 -59.9Z"/></g><g class="c30-ok2"><path class="cz-y2" d="M-116 -9L-188 -9L-188 -26L-232 0L-188 26L-188 9L-116 9Z"/><path class="cz-ko" d="M-188 -26L-232 0L-188 26Z"/><path class="cz-c" d="M-116 -9L-188 -9L-188 -26L-232 0L-188 26L-188 9L-116 9Z"/></g><g class="c30-ok3"><path class="cz-y2" d="M-99.7 59.9L-201.4 132.2L-211.2 118.3L-232 165L-181.1 160.7L-190.9 146.8L-89.3 74.6Z"/><path class="cz-ko" d="M-211.2 118.3L-232 165L-181.1 160.7Z"/><path class="cz-c" d="M-99.7 59.9L-201.4 132.2L-211.2 118.3L-232 165L-181.1 160.7L-190.9 146.8L-89.3 74.6Z"/></g><g class="c30-ok4"><path class="cz-y2" d="M99.7 -59.9L201.4 -132.2L211.2 -118.3L232 -165L181.1 -160.7L190.9 -146.8L89.3 -74.6Z"/><path class="cz-ko" d="M211.2 -118.3L232 -165L181.1 -160.7Z"/><path class="cz-c" d="M99.7 -59.9L201.4 -132.2L211.2 -118.3L232 -165L181.1 -160.7L190.9 -146.8L89.3 -74.6Z"/></g><g class="c30-ok5"><path class="cz-y2" d="M116 9L188 9L188 26L232 0L188 -26L188 -9L116 -9Z"/><path class="cz-ko" d="M188 26L232 0L188 -26Z"/><path class="cz-c" d="M116 9L188 9L188 26L232 0L188 -26L188 -9L116 -9Z"/></g><g class="c30-ok6"><path class="cz-y2" d="M89.3 74.6L190.9 146.8L181.1 160.7L232 165L211.2 118.3L201.4 132.2L99.7 59.9Z"/><path class="cz-ko" d="M181.1 160.7L232 165L211.2 118.3Z"/><path class="cz-c" d="M89.3 74.6L190.9 146.8L181.1 160.7L232 165L211.2 118.3L201.4 132.2L99.7 59.9Z"/></g></g></g></g><g class="s6-bos"><g class="cz cz-halka-bos" style="--k:3.125" transform="translate(944 448) scale(0.32)"><g class="ic"><path data-acilis="dol" style="--gecikme:120ms" class="cz-y" d="M-56 0a56 56 0 1 1 112 0a56 56 0 1 1 -112 0ZM-42 0a42 42 0 1 0 84 0a42 42 0 1 0 -84 0Z"/><circle class="cz-kesik" cx="0" cy="0" r="56"/></g></g></g></svg>
 </section>
 
-<section data-no="103" class="slayt d-tam" data-bolum="sorgulama-6" data-plan="14-07" data-zemin="kagit" data-hareket="uzanan" data-ag-adim='{"1":"sakin"}'>
+<section data-no="103" class="slayt d-tam" data-bolum="sorgulama-6" data-plan="14-07" data-zemin="kagit" data-hareket="uzanan" data-ag-adim='{"1":"yanina"}'>
   <h2 class="t-baslik s-sol" style="top:106px"><span data-p="473" data-wk="yok" data-we="tam"><i class="we"><u class="wa">Örneğin Bir İnsan;</u></i></span></h2>
   <ul class="liste p-liste s-sol" style="top:200px" data-adim="1">
     <li class="t-alt im-ok" data-acilis="sol"><span class="p-satir"><span data-p="474" data-wk="yok" data-we="yok">Yatakta yatarak veya koltukta uzanarak</span></span> <span class="p-satir"><span data-p="474" data-wk="yok" data-we="yok">eğitim videolarını izliyorsa,</span></span></li>
@@ -5573,7 +5578,7 @@ hareketKaydet('yayin', {
   cizim: true,
   kur: function (s, H) {
     var g = H.sec('.s7-yayin', s), i, y, z;
-    for (i = 0; i < 7; i++) { y = 284 + i * 80.8; z = 590 + (i - 3) * 34; g.appendChild(H.svg('path', { 'class': 'cz-c', pathLength: 1, d: 'M900 ' + y + 'C1180 ' + y + ' 1340 ' + z + ' 1596 ' + z })); }
+    for (i = 0; i < 7; i++) { y = 295 + i * 74; z = 590 + (i - 3) * 34; g.appendChild(H.svg('path', { 'class': 'cz-c', pathLength: 1, d: 'M900 ' + y + 'C1180 ' + y + ' 1340 ' + z + ' 1596 ' + z })); }
   },
   son: function (s, a, H) { H.hepsi('.s7-yayin path', s).forEach(function (el) { el.style.strokeDasharray = a < 1 ? '1 1' : '.05 2'; }); },
   adim: function (s, a, t, hizli, H) {
@@ -12102,11 +12107,12 @@ window.ZK_AG.veri = {"d":[["g0",4636,2456,3.8],["g1",4328,2428,3.8],["g2",4060,2
     });
     function daire(p, r, f) { c.fillStyle = f; c.beginPath(); c.arc(p[0], p[1], r, 0, 6.2832); c.fill(); }
     function halka(p, r, k, f) { c.strokeStyle = f; c.lineWidth = k; c.beginPath(); c.arc(p[0], p[1], r, 0, 6.2832); c.stroke(); }
+    function dilim(u0, u1) { return Math.max(1, Math.ceil(Math.hypot(u0[0] - u1[0], u0[1] - u1[1]) / 16)); }
     function parca(u0, u1, o) {
-      var n = Math.max(1, Math.ceil(Math.hypot(u0[0] - u1[0], u0[1] - u1[1]) / 16)), m, g, once = -1;
+      var n = dilim(u0, u1), m, g, once = -1;
       c.lineCap = 'butt';
       for (m = 0; m < n; m++) {
-        g = Math.round(32 * o(lerp(u0[0], u1[0], (m + .5) / n), lerp(u0[1], u1[1], (m + .5) / n))) / 32;
+        g = Math.round(32 * o(lerp(u0[0], u1[0], (m + .5) / n), lerp(u0[1], u1[1], (m + .5) / n), m)) / 32;
         if (g !== once) { if (once > 0) c.stroke(); c.beginPath(); c.globalAlpha = Math.max(0, g); once = g; c.moveTo(lerp(u0[0], u1[0], m / n), lerp(u0[1], u1[1], m / n)); }
         c.lineTo(lerp(u0[0], u1[0], (m + 1) / n), lerp(u0[1], u1[1], (m + 1) / n));
       }
@@ -12159,6 +12165,7 @@ window.ZK_AG.veri = {"d":[["g0",4636,2456,3.8],["g1",4328,2428,3.8],["g2",4060,2
       if (A === B || ayni(A, B)) bag(B, 1); else { bag(A, 1 - cik); bag(B, gir); }
       for (i = 0; i < N; i++) {
         if (dugG[i] <= 0) continue;
+        if (A.odunc[i] === 'sekil' && B.odunc[i] === 'uc' || A.odunc[i] === 'uc' && B.odunc[i] === 'sekil') continue;
         var a = A.odunc[i], b = B.odunc[i], w = a && b ? 1 : a ? 1 - tk : b ? Math.min(1, tk * 1.6) : 0;
         if (w < 1) { c.globalAlpha = (1 - w) * R.agDugum * dugG[i]; daire(pos[i], dug[i][3] * Math.max(.62, kz), 'rgb(' + R.ag + ')'); }
         if (w > 0 && (a === 'sekil' || b === 'sekil')) { c.globalAlpha = w * dugG[i]; daire(pos[i], 5.4, R.dugum); }
@@ -12189,13 +12196,24 @@ window.ZK_AG.veri = {"d":[["g0",4636,2456,3.8],["g1",4328,2428,3.8],["g2",4060,2
         for (j = j0; j <= j1; j++) l.push(pos[yol[j]]);
       }
       l.push(turuncu ? yolNokta(uS) : uc);
-      for (j = 1; j < l.length; j++) { c.strokeStyle = TURUNCU; c.lineWidth = lerp(A.z < .6 ? 4 : 3.4, B.z < .6 ? 4 : 3.4, tk); parca(l[j - 1], l[j], yg); }
+      var acik = lerp(A.acikYol == null ? 0 : 1, B.acikYol == null ? 0 : 1, tk), bagli = 1, gy = 0, iz = [], izD = [];
+      for (j = l.length - 1; j > 0; j--) {
+        var ds = dilim(l[j - 1], l[j]), dj = iz[j] = [], boyD = Math.hypot(l[j][0] - l[j - 1][0], l[j][1] - l[j - 1][1]) / ds;
+        izD[j] = Math.max(acik, bagli);
+        for (var dm = ds - 1; dm >= 0; dm--) {
+          var dg = yg(lerp(l[j - 1][0], l[j][0], (dm + .5) / ds), lerp(l[j - 1][1], l[j][1], (dm + .5) / ds));
+          gy += boyD; if (gy > 26) bagli = Math.min(bagli, 4 * dg);
+          dj[dm] = dg * Math.max(acik, bagli);
+        }
+      }
+      izD[0] = Math.max(acik, bagli);
+      for (j = 1; j < l.length; j++) { c.strokeStyle = TURUNCU; c.lineWidth = lerp(A.z < .6 ? 4 : 3.4, B.z < .6 ? 4 : 3.4, tk); parca(l[j - 1], l[j], function (x, y, m) { return iz[j][m]; }); }
       if (kisa) for (j = 0; j < l.length - 1; j++) {
         q = l.length - 1 - j;
         if (A.dolu[A.yol[1] - q] != null || B.dolu[B.yol[1] - q] != null) continue;
-        c.globalAlpha = yg(l[j][0], l[j][1]); daire(l[j], 5.6, TURUNCU);
+        c.globalAlpha = yg(l[j][0], l[j][1]) * izD[j]; daire(l[j], 5.6, TURUNCU);
       }
-      else for (j = j0; j <= j1; j++) { q = pos[yol[j]]; if (A.dolu[j] != null || B.dolu[j] != null) continue; c.globalAlpha = yg(q[0], q[1]); daire(q, 5.6, TURUNCU); }
+      else for (j = j0; j <= j1; j++) { q = pos[yol[j]]; if (A.dolu[j] != null || B.dolu[j] != null) continue; c.globalAlpha = yg(q[0], q[1]) * izD[j - j0 + 1]; daire(q, 5.6, TURUNCU); }
       var gor = {};
       [A, B].forEach(function (X) {
         X.diz.forEach(function (d) {
@@ -12227,7 +12245,7 @@ window.ZK_AG.veri = {"d":[["g0",4636,2456,3.8],["g1",4328,2428,3.8],["g2",4060,2
   var AG = window.ZK_AG, EN = 1920, BOY = 1080;
   var Z = .9, Z_UZAK = [.58, .5, .43, .37], KUYRUK = 7, UC = 9;
   var SURE = { acilis: 660, perde: 985, gezi: 660, donusum: 950 };
-  var AD = ['eslik', 'sakin', 'tasi', 'tasi-birles', 'diz', 'donus', 'cozul', 'geri-cekil', 'nokta'];
+  var AD = ['eslik', 'sakin', 'yanina', 'tasi', 'tasi-birles', 'diz', 'donus', 'cozul', 'geri-cekil', 'nokta'];
   var DONUSUM = ['donus', 'cozul', 'diz', 'geri-cekil'];
   var sira = {}, komsu = [];
   AG.veri.d.forEach(function (d, i) { sira[d[0]] = i; komsu.push([]); });
@@ -12515,11 +12533,14 @@ window.ZK_AG.veri = {"d":[["g0",4636,2456,3.8],["g1",4328,2428,3.8],["g2",4060,2
       }
       if ((t = var_(tok, 'nokta')) && !var_(tok, 'tasi-birles')) {
         if (t.sayi.length < 2) throw new Error('nokta yer ister: nokta@x,y,yarıçap');
-        if (!D.sabit) { uzat(D, 1); if (!(a === 0 && D.durak && Math.hypot(D.durak[0] - t.sayi[0], D.durak[1] - t.sayi[1]) <= 4)) D.son = AG.yol.length - 1; }
+        if (!D.sabit || D.sabit.gecici) { uzat(D, 1); if (!(a === 0 && D.durak && Math.hypot(D.durak[0] - t.sayi[0], D.durak[1] - t.sayi[1]) <= 4)) D.son = AG.yol.length - 1; }
         D.bas = D.taban = D.son; D.sabit = { p: t.sayi.slice(0, 2), r: t.sayi[2] || UC }; D.uc = D.sabit.r; D.ucYer = D.sabit.p; yurudu = true;
       }
       if (var_(tok, 'geri-cekil')) { D.diz = null; D.sekil = null; D.birles = null; D.sabit = null; D.uc = UC; D.bas = D.b0; D.son = AG.yol.length - 1; blokDoldur(O); geriCekil(O); }
-      else if (!yurudu) { if (sozYeri && !var_(tok, 'sakin')) eslik(O, sozYeri); else sakin(O); }
+      else if (!yurudu) {
+        if (sozYeri && var_(tok, 'yanina')) { sakin(O); D.sabit = { p: sozYeri, r: UC, gecici: true }; D.uc = UC; }
+        else if (sozYeri && !var_(tok, 'sakin')) eslik(O, sozYeri); else sakin(O);
+      }
       return tur;
     }
     function blokDoldur(O) {
@@ -12569,6 +12590,7 @@ window.ZK_AG.veri = {"d":[["g0",4636,2456,3.8],["g1",4328,2428,3.8],["g2",4060,2
         if (D.sekil) {
           if (!D.sekil.dugum) { var y = yasakKur(D); D.sekil.dugum = esle(D.sekil.hedef, once ? once.p : h.p, y); }
           h.sekil = D.sekil; D.sekil.dugum.forEach(function (g, j) { h.p[g] = D.sekil.hedef[j]; h.odunc[g] = 'sekil'; });
+          if (D.sabit) { h.p[AG.yol[D.son]] = D.sabit.p; h.odunc[AG.yol[D.son]] = 'uc'; }
         }
         dizi(s.el.querySelectorAll('.liste > li')).forEach(function (li) {
           if (li.closest(KAPALI) || (h.liste && D.diz.liste.indexOf(li) >= 0 && !li.matches(IM))) return;
