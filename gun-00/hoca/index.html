@@ -6,42 +6,35 @@
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:,">
-<title>SUNUM, izleyici bunu görür</title>
+<title>SUNUM</title>
 <style>
-@font-face { font-family: Urbanist; font-weight: 100 900; src: url("dosyalar/yazi/urbanist-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F; }
-@font-face { font-family: Urbanist; font-weight: 100 900; src: url("dosyalar/yazi/urbanist-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #061742; }
 iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
-#ortu { position: fixed; inset: 0; display: grid; place-content: center; padding: 6vw; background: #061742; color: #fffefa; font: 700 clamp(24px, 3.4vw, 52px)/1.2 Urbanist, "Segoe UI", Arial, sans-serif; letter-spacing: -0.02em; text-align: center; cursor: pointer; }
-#ortu[hidden] { display: none; }
-#ortu p { margin: 0 0 .5em; } #ortu small { font-size: .6em; font-weight: 500; letter-spacing: 0; color: #c9d5e6; }
 body.imlecsiz:not(.katman) { cursor: none; }
 </style>
 </head>
 <body>
 <iframe id="sunum" title="Sunum" tabindex="-1" allow="autoplay; fullscreen"></iframe>
-<div id="ortu"><p>Sunumu izleyicinin göreceği ekrana taşı</p><small>Sunum yükleniyor…</small></div>
 <script>
 /* Perde: izleyici yalnız slaytı görür. Sunum içeride durur, tuş ve fareyi bu sayfa alır; sunumun yardım, gezinti,
    "slayta git" gibi pencereleri burada hiç açılamaz. Hoca ekranıyla sunumun arasında yalnız sayfa ve basış numarası gider gelir. */
 (function () {
   'use strict';
-  var MARKA = 'zk-egitim-gun-00', f = document.getElementById('sunum'), ortu = document.getElementById('ortu'), hoca = window.opener, no = 0, kilit = null, durum = null;
+  var MARKA = 'zk-egitim-gun-00', f = document.getElementById('sunum'), hoca = window.opener, no = 0, kilit = null, durum = null;
   f.src = '../index.html' + (/^#\d+(\.\d+)?$/.test(location.hash) ? location.hash : '');
   function sunuma(m) { m.zk = MARKA; try { f.contentWindow.postMessage(m, '*'); } catch (e) {} }
   function hocaya(m) { m.zk = MARKA; try { if (hoca && !hoca.closed) hoca.postMessage(m, '*'); } catch (e) {} }
-  function komut(ad) { ortuKaldir(); sunuma({ tip: 'komut', k: { ad: ad }, id: Date.now() + '-' + (++no) + '-perde' }); }
+  function komut(ad) { sunuma({ tip: 'komut', k: { ad: ad }, id: Date.now() + '-' + (++no) + '-perde' }); }
   function tam() { return !!document.fullscreenElement || matchMedia('(display-mode: fullscreen)').matches; }
-  function bildir() { hocaya({ tip: 'perde', tam: tam(), arkada: document.visibilityState === 'hidden', ortulu: !ortu.hidden }); }
-  function ortuKaldir() { if (!ortu.hidden) { ortu.hidden = true; bildir(); } }
+  function bildir() { hocaya({ tip: 'perde', tam: tam(), arkada: document.visibilityState === 'hidden' }); }
   function tamEkran() { try { var p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function () {}); } catch (e) {} uyanik(); }
   function uyanik() { try { if (navigator.wakeLock && !kilit) navigator.wakeLock.request('screen').then(function (k) { kilit = k; k.addEventListener('release', function () { kilit = null; }); }, function () {}); } catch (e) {} }
   window.addEventListener('message', function (o) {
     var m = o.data; if (!m || m.zk !== MARKA) return;
-    if (o.source === f.contentWindow) { if (m.tip === 'durum') { if (!durum) ortu.querySelector('small').innerHTML = 'Bir kez tıkla, tam ekran olur.<br>Hoca ekranını açmak için N’ye bas.'; durum = m; hocaya(m); try { history.replaceState(null, '', '#' + (m.i + 1) + (m.a ? '.' + m.a : '')); } catch (e) {} } return; }
+    if (o.source === f.contentWindow) { if (m.tip === 'durum') { durum = m; hocaya(m); try { history.replaceState(null, '', '#' + (m.i + 1) + (m.a ? '.' + m.a : '')); } catch (e) {} } return; }
     if (m.tip === 'merhaba' && o.source) { hoca = o.source; hocaZ = Date.now(); } else if (hoca && o.source !== hoca) return;
     if (m.tip === 'merhaba') { sunuma({ tip: 'merhaba' }); bildir(); }
-    else if (m.tip === 'komut') { if (m.k && /^(ileri|geri|git)$/.test(m.k.ad)) ortuKaldir(); sunuma(m); }
+    else if (m.tip === 'komut') { sunuma(m); }
   });
   /* N: hoca ekranı. İkinci ekran varsa sunum izleyicinin ekranında tam ekran olur, notlar hocanın kendi ekranında açılır. */
   /* Numara, G, M ve ? : hoca ekranı açıksa liste ve numara orada görünür, izleyici yalnız slaytı görür.
@@ -52,13 +45,13 @@ body.imlecsiz:not(.katman) { cursor: none; }
   function katman() { var w = ic(); return !!w && ['izgara', 'yardim', 'gezinti'].some(function (n) { var e = w.document.getElementById(n) || w.document.querySelector('.' + n); return e && !e.hidden && w.getComputedStyle(e).display !== 'none' && e.getClientRects().length; }); }
   function sunumaTus(k) { var w = ic(); if (!w) return; var e = new w.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }); e.zkGecer = true; (w.document.activeElement || w.document.body).dispatchEvent(e); katmanBak(); }
   function katmanBak() { var a = katman(); f.style.pointerEvents = a ? 'auto' : 'none'; document.body.classList.toggle('katman', a); if (!a && document.activeElement === f) window.focus(); }
-  function numarayaGit() { var n = parseInt(rakam, 10), w = ic(), i = -1; rakam = ''; hocaya({ tip: 'tus', k: 'rakam', t: '' }); if (w) w.zkSunum.slaytlar.forEach(function (s, q) { if (s.no === n) i = q; }); if (i < 0) return; ortuKaldir(); sunuma({ tip: 'komut', k: { ad: 'git', i: i, a: 0 }, id: Date.now() + '-' + (++no) + '-perde' }); }
+  function numarayaGit() { var n = parseInt(rakam, 10), w = ic(), i = -1; rakam = ''; hocaya({ tip: 'tus', k: 'rakam', t: '' }); if (w) w.zkSunum.slaytlar.forEach(function (s, q) { if (s.no === n) i = q; }); if (i < 0) return; sunuma({ tip: 'komut', k: { ad: 'git', i: i, a: 0 }, id: Date.now() + '-' + (++no) + '-perde' }); }
   function gitTusu(o) {
     var k = o.key;
     if (!hocaVar()) {
       if (/^[0-9gGmM?]$/.test(k) || /^(Home|End|Escape)$/.test(k) || katman() || rakam) {
         if (/^[0-9]$/.test(k)) rakam += k; else if (k === 'Backspace' && rakam) rakam = rakam.slice(0, -1); else rakam = '';
-        if (k !== 'Escape') ortuKaldir(); sunumaTus(k); return true;
+        sunumaTus(k); return true;
       }
       return false;
     }
@@ -71,19 +64,19 @@ body.imlecsiz:not(.katman) { cursor: none; }
   function hocaAc() {
     if (hoca && !hoca.closed) { try { hoca.focus(); } catch (e) {} return; }
     var adres = 'ekran.html#' + (durum ? durum.i + 1 + '.' + durum.a : (location.hash.slice(1) || '1'));
-    function ac(e) { hoca = window.open(adres, 'zk-hoca', e ? 'left=' + e.availLeft + ',top=' + e.availTop + ',width=' + e.availWidth + ',height=' + e.availHeight : 'width=' + Math.min(1440, screen.availWidth) + ',height=' + Math.min(860, screen.availHeight)); if (!hoca && !ortu.hidden) ortu.querySelector('small').textContent = 'Hoca ekranı açılmadı. Bir kez daha N’ye bas ya da tarayıcıda pencere açmaya izin ver.'; }
+    function ac(e) { hoca = window.open(adres, 'zk-hoca', e ? 'left=' + e.availLeft + ',top=' + e.availTop + ',width=' + e.availWidth + ',height=' + e.availHeight : 'width=' + Math.min(1440, screen.availWidth) + ',height=' + Math.min(860, screen.availHeight)); }
     if (!(screen.isExtended && window.getScreenDetails)) { ac(); return; }
     window.getScreenDetails().then(function (g) {
       var benim = g.screens.filter(function (s) { return s.isInternal; })[0] || g.screens.filter(function (s) { return s.isPrimary; })[0] || g.screens[0], izleyici = g.screens.filter(function (s) { return s !== benim; })[0];
       if (!izleyici || (document.fullscreenElement && g.currentScreen === izleyici)) { ac(benim); return; }
-      ortuKaldir(); return document.documentElement.requestFullscreen({ screen: izleyici }).then(function () { uyanik(); ac(benim); }, function () { ac(benim); });
+      return document.documentElement.requestFullscreen({ screen: izleyici }).then(function () { uyanik(); ac(benim); }, function () { ac(benim); });
     }, function () { ac(); });
   }
   setInterval(function () { sunuma({ tip: 'merhaba' }); bildir(); }, 1500);
   document.addEventListener('fullscreenchange', bildir); window.addEventListener('resize', bildir);
-  document.addEventListener('visibilitychange', function () { bildir(); if (document.visibilityState === 'visible' && ortu.hidden) uyanik(); });
-  document.addEventListener('click', function () { if (!document.fullscreenElement) { ortuKaldir(); tamEkran(); return; } if (durum && durum.kara) komut('kara'); else komut('ileri'); });
-  document.addEventListener('contextmenu', function (o) { o.preventDefault(); if (ortu.hidden) komut('geri'); });
+  document.addEventListener('visibilitychange', function () { bildir(); if (document.visibilityState === 'visible' && durum) uyanik(); });
+  document.addEventListener('click', function () { uyanik(); if (durum && durum.kara) komut('kara'); else komut('ileri'); });
+  document.addEventListener('contextmenu', function (o) { o.preventDefault(); komut('geri'); });
   function tus(o) {
     if (o.zkGecer) return;
     if (o.currentTarget !== document) o.stopImmediatePropagation();
@@ -93,10 +86,10 @@ body.imlecsiz:not(.katman) { cursor: none; }
     if (o.repeat && /^[gGmM?]$/.test(k)) { o.preventDefault(); return; }
     if (k !== 'Tab' && gitTusu(o)) { o.preventDefault(); return; }
     var ad = /^(ArrowRight|ArrowDown|PageDown| |Spacebar|Enter)$/.test(k) ? 'ileri' : /^(ArrowLeft|ArrowUp|PageUp|Backspace)$/.test(k) ? 'geri' : /^[bB.]$/.test(k) ? 'kara' : '';
-    if (ad) { o.preventDefault(); if (!o.repeat) komut(ad); } else if (k === 'f' || k === 'F') { o.preventDefault(); if (document.fullscreenElement) document.exitFullscreen(); else { ortuKaldir(); tamEkran(); } }
+    if (ad) { o.preventDefault(); if (!o.repeat) komut(ad); } else if (k === 'f' || k === 'F') { o.preventDefault(); if (document.fullscreenElement) document.exitFullscreen(); else tamEkran(); }
   }
   document.addEventListener('keydown', tus);
-  var z = 0; function imlec() { document.body.classList.remove('imlecsiz'); clearTimeout(z); z = setTimeout(function () { if (ortu.hidden) document.body.classList.add('imlecsiz'); }, 1500); }
+  var z = 0; function imlec() { document.body.classList.remove('imlecsiz'); clearTimeout(z); z = setTimeout(function () { document.body.classList.add('imlecsiz'); }, 1500); }
   document.addEventListener('pointermove', imlec); imlec();
   setInterval(katmanBak, 400);
   f.addEventListener('load', function () { try { f.contentWindow.addEventListener('keydown', tus, true); f.contentWindow.addEventListener('click', function () { setTimeout(katmanBak, 60); }); } catch (e) {} sunuma({ tip: 'merhaba' }); window.focus(); }); bildir();
